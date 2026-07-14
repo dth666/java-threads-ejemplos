@@ -1,5 +1,6 @@
 package com.dth.threads;
 
+import com.dth.threads.basic.interruption.InterruptionExample01;
 import com.dth.threads.prodcons.ThreadSync;
 import com.dth.threads.threads.basic.ThreadConHerencia;
 import com.dth.threads.threads.basic.ThreadConInterface;
@@ -33,7 +34,8 @@ public class Threads {
         //t.waitNotify();
         //t.futuresLv1();
         //t.futuresLv2();
-        t.futuresLv2C1();
+        //t.futuresLv2C1();
+        t.interruptions01();
     }
 
     /**
@@ -310,6 +312,17 @@ public class Threads {
         System.out.println(future1.isDone());
         System.out.println(future2.isDone());
         System.out.println(future3.isDone());
+    }
+    
+    private void interruptions01(){
+        Thread i = new Thread(new InterruptionExample01());
+        i.start();
+        try {
+            Thread.sleep(700);
+        } catch (InterruptedException ex) {
+            Logger.getLogger(Threads.class.getName()).log(Level.SEVERE, null, ex);
+        }
+        i.interrupt();
     }
 
 }
